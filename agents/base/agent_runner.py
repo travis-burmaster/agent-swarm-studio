@@ -422,7 +422,7 @@ async def load_company_context(r: aioredis.Redis, company_url: str) -> str:
     context_parts = []
 
     # Load outputs from other agents
-    for other_agent in ["data-researcher", "lawyer", "marketing", "sales"]:
+    for other_agent in ["data-researcher", "lawyer", "marketing", "sales", "market-analyst"]:
         if other_agent == AGENT_ID:
             continue
         cache_key = f"agent:output:{other_agent}:{url_slug}"

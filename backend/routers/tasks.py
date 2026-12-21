@@ -101,7 +101,8 @@ async def clear_all_tasks(request: Request):
         agent_ids = [r["id"] for r in rows]
     except Exception:
         agent_ids = ["orchestrator", "coder", "reviewer", "tester",
-                     "lawyer", "data-researcher", "marketing", "sales"]
+                     "lawyer", "data-researcher", "marketing", "sales",
+                     "market-analyst"]
 
     for agent_id in agent_ids:
         await redis.delete(f"tasks:{agent_id}")

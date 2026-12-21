@@ -244,6 +244,32 @@ services:
       - workspace:/shared/workspace
       - agent-search-config:/app/agent-search-config
 
+  market-analyst:
+    <<: *agent-common
+    container_name: agent-market-analyst
+    environment:
+      AGENT_ID: market-analyst
+      REDIS_URL: redis://redis:6379
+      DATABASE_URL: postgresql://${POSTGRES_USER:-agentuser}:${POSTGRES_PASSWORD:-agentpass}@postgres:5432/${POSTGRES_DB:-agents}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_OAUTH_KEY: ${ANTHROPIC_OAUTH_KEY:-}
+      CLAUDE_PROXY_URL: http://claude-proxy:8319
+      TARGET_COMPANY_URL: ${TARGET_COMPANY_URL:-}
+      AGENT_SEARCH_CONFIG: /app/agent-search-config
+    volumes:
+      - ./agents/base/agent_runner.py:/app/agent_runner.py:ro
+      - ./agents/base/requirements.txt:/app/requirements.txt:ro
+      - ./agents/market-analyst/prompt.md:/app/prompt.md:ro
+      - ./agents/market-analyst/SOUL.md:/app/SOUL.md:ro
+      - ./agents/market-analyst/RULES.md:/app/RULES.md:ro
+      - ./.agents/skills/market-analyst:/app/skills:ro
+      - ./SOUL.md:/app/shared/SOUL.md:ro
+      - ./RULES.md:/app/shared/RULES.md:ro
+      - ./AGENTS.md:/app/shared/AGENTS.md:ro
+      - ./INSTRUCTIONS.md:/app/shared/INSTRUCTIONS.md:ro
+      - workspace:/shared/workspace
+      - agent-search-config:/app/agent-search-config
+
 # ── Volumes ───────────────────────────────────────────────────────────────────
 
 volumes:
