@@ -13,6 +13,7 @@
 | `data-researcher` | Market Data Researcher | Research & Intelligence | claude-sonnet-4-6 | Company URL | Data synthesis report |
 | `marketing` | SEO & Market Placement Specialist | Marketing Intelligence | claude-sonnet-4-6 | Company URL + researcher data | SEO/positioning audit |
 | `sales` | Revenue & Sales Intelligence Agent | Revenue Intelligence | claude-sonnet-4-6 | All agent outputs | Revenue/growth playbook |
+| `market-analyst` | S&P 500 Market Analyst | Market Forecasting | claude-sonnet-4-6 | Forecast request (no URL needed) | 1D / 1W / 1M direction forecast with P(up) |
 
 ---
 
@@ -117,6 +118,30 @@ playbook.
 
 **Works well with:** All agents — synthesizes legal, research, and marketing
 intelligence into a unified revenue play.
+
+---
+
+### 📊 market-analyst — S&P 500 Market Analyst
+
+**Identity:** An index strategist with a quant's discipline. Forecasts S&P 500
+direction for the next trading day, week, and month as calibrated probabilities,
+not certainties, and keeps score of its own record against a base-rate benchmark.
+
+**What they analyze:**
+- SPX price history: trend, momentum, mean reversion, realized volatility
+- Overnight futures and the Asia/Europe session (next-day horizon)
+- VIX level and term structure
+- Breadth and market internals
+- Rates, dollar, credit spreads, and the Fed path
+- Sentiment and positioning (AAII, put/call, COT)
+- Scheduled catalysts: FOMC, CPI, PCE, NFP, mega-cap earnings, OPEX
+
+**Key outputs:** Direction and P(up) per horizon, expected 1-sigma range,
+signal scorecard, event calendar, bull/bear cases, track record (hit rate and
+Brier score), and a machine-readable JSON forecast.
+
+**Works well with:** data-researcher (company-level detail on index heavyweights
+around earnings). Does not need `TARGET_COMPANY_URL`.
 
 ---
 

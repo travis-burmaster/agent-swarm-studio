@@ -31,6 +31,11 @@ AGENT_TASKS = {
         "Revenue and sales intelligence from the target company URL — pricing model, ICP signals, "
         "growth indicators, market size, partnership opportunities, revenue estimation"
     ),
+    "market-analyst": (
+        "S&P 500 direction forecast for the next trading day, week, and month — P(up), "
+        "expected range, signal scorecard, event calendar, and track record. If the target "
+        "company is an index heavyweight or reports earnings in the window, note its impact"
+    ),
 }
 
 

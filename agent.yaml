@@ -139,6 +139,28 @@ agents:
     delegates_to: []
     tags: [sales, revenue, pipeline, icp, growth]
 
+  - id: market-analyst
+    name: "S&P 500 Market Analyst"
+    model: claude-sonnet-4-6
+    role: markets
+    prompt: agents/market-analyst/prompt.md
+    soul: SOUL.md
+    rules: RULES.md
+    instructions: INSTRUCTIONS.md
+    skills:
+      - .agents/skills/market-analyst/SKILL.md
+      - .agents/skills/market-analyst/references/signal-playbook.md
+    capabilities:
+      - web_search
+      - url_scrape
+      - data_synthesis
+    accepts_from:
+      - orchestrator
+      - data-researcher
+    delegates_to:
+      - data-researcher
+    tags: [markets, sp500, forecasting, technical-analysis, macro]
+
 # ── Orchestration flow ────────────────────────────────────────────────────────
 orchestration:
   entry_point: orchestrator          # handled by backend, not an agent container
@@ -157,3 +179,10 @@ orchestration:
           task: "Revenue and sales intelligence from the company URL — pricing model, ICP signals, growth indicators, partnership opportunities"
       parallel: true
       synthesize: true
+    market_forecast:
+      description: "S&P 500 direction forecast for next trading day, week, and month"
+      steps:
+        - agent: market-analyst
+          task: "Forecast S&P 500 direction and P(up) for 1D, 1W, and 1M horizons with signal scorecard, event calendar, and track record"
+      parallel: false
+      synthesize: false
